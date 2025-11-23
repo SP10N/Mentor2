@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: learning_platform_app
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: "postgresql://postgres:EbTIuhdiZfLyyqNuhVGbSgohsFRONoRW@trolley.proxy.rlwy.net:29326/railway"
+      JWT_SECRET: your-secret-key-change-in-production
+      TELEGRAM_BOT_TOKEN: "8284725182:AAG-IiJEp91LhiYhbxsOUPoR-3LEfukMQiE"
+    volumes:
+      - .:/app
